@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse—Online Magazine</title>
+  <style>
+    :root{
+      --accent:#ff6b6b;
+      --muted:#6b7280;
+      --bg:#0f1724;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
+      background: linear-gradient(180deg,#0b1020 0%, #071428 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Transparent header that merges with hero and grows Subscription text */
+    header{
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 64px);
+      max-width:1200px;
+      padding: 14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      border-radius:14px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      backdrop-filter: blur(6px) saturate(1.1);
+      transition: transform .35s ease, background .35s ease, padding .35s ease, top .35s ease;
+      z-index:9999;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    header.scrolled{
+      top: 8px;
+      background: rgba(2,6,23,0.7);
+      padding:10px 18px;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9f6b);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#071428;font-size:18px;
+      box-shadow: 0 6px 18px rgba(255,107,107,0.12);
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:-0.2px}
+    nav a{color:rgba(230,238,248,0.9);text-decoration:none;margin-right:18px;font-weight:600}
+
+    /* BIG Subscription CTA visible in header */
+    .cta-sub{
+      font-weight:800;
+      font-size:18px;
+      padding:10px 18px;
+      border-radius:999px;
+      background: linear-gradient(90deg,var(--accent),#ff9f6b);
+      color:#071428;text-decoration:none;box-shadow: 0 10px 30px rgba(255,107,107,0.12);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .cta-sub:hover{transform:translateY(-3px);box-shadow: 0 18px 40px rgba(255,107,107,0.18)}
+
+    /* Hero */
+    .hero{
+      height:68vh;
+      max-height:720px;
+      display:flex;align-items:flex-end;justify-content:center;
+      padding:80px 24px 120px;
+      background-image: url('https://images.unsplash.com/photo-1500016');
+      background-size:cover; background-position:center;
+      border-bottom-left-radius:30px;border-bottom-right-radius:30px;
+      position:relative;overflow:hidden;margin-top:40px;
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.08) 0%, rgba(2,6,23,0.6) 70%);
+    }
+    .hero-inner{position:relative;z-index:2;max-width:1200px;width:100%;display:flex;justify-content:space-between;gap:24px}
+    .hero-left{max-width:680px}
+    .eyebrow{color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:1.6px;font-size:12px}
+    .headline{font-size:48px;line-height:1.02;margin:8px 0 12px}
+    .subhead{color:var(--muted);max-width:540px}
+
+    /* Layout */
+    main{max-width:1200px;margin:40px auto;padding:0 20px 80px}
+    .grid{display:grid;grid-template-columns: 1fr 360px;gap:32px;align-items:start}
+
+    /* Featured articles */
+    .featured{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px
+    }
+    .article{background:var(--glass);padding:18px;border-radius:12px;overflow:hidden}
+    .article img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+    .article h3{margin:12px 0 6px}
+    .meta{color:var(--muted);font-size:13px}
+
+    /* Sidebar */
+    .sidebar{position:relative}
+    .subscribe-card{background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));padding:18px;border-radius:12px}
+    .subscribe-card h4{margin:0 0 8px}
+    .subscribe-card p{color:var(--muted);font-size:14px}
+    .email-input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);margin-top:12px;background:transparent;color:inherit}
+    .sub-btn{margin-top:12px;padding:12px;border-radius:10px;border:none;width:100%;background:var(--accent);color:#071428;font-weight:700;cursor:pointer}
+
+    /* Topics / list */
+    .topics{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .chip{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;font-weight:600;color:var(--muted)}
+
+    /* Articles list */
+    .list-article{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .list-article img{width:120px;height:80px;object-fit:cover;border-radius:6px}
+
+    /* Footer */
+    footer{max-width:1200px;margin:60px auto 120px;padding:0 20px;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .featured{grid-template-columns:1fr}
+      .headline{font-size:34px}
+      header{width:calc(100% - 32px)}
+      .hero{padding-bottom:100px}
+    }
+
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <div class="brand">
+    <div class="logo">P</div>
+    <div>
+      <h1>Pulse</h1>
+      <div style="font-size:12px;color:rgba(230,238,248,0.76)">Daily culture & news</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#featured">Featured</a>
+    <a href="#topics">Topics</a>
+    <a href="#latest">Latest</a>
+    <a href="#subscribe" class="cta-sub">Subscribe</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow">Top story</div>
+      <div class="headline">How cities are reshaping nightlife for a sustainable future</div>
+      <div class="subhead">A deep-dive into the policies, people and places making late-night culture safer, greener and more inclusive.</div>
+      <div style="margin-top:16px"><a class="cta-sub" href="#subscribe">Get Weekly Digest</a></div>
+    </div>
+    <div class="hero-right" style="width:360px;">
+      <div class="subscribe-card">
+        <h4>Subscribe</h4>
+        <p>Join 120k+ readers. Get top stories every week.</p>
+        <input class="email-input" placeholder="you@domain.com" />
+        <button class="sub-btn">Subscribe Now</button>
+        <div class="topics" style="margin-top:12px">
+          <div class="chip">Politics</div>
+          <div class="chip">Tech</div>
+          <div class="chip">Culture</div>
+          <div class="chip">Travel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="grid">
+    <div>
+      <section id="featured">
+        <h2>Featured Articles</h2>
+        <div class="featured">
+          <article class="article">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt=""> 
+            <h3>Seaside towns reinvent tourism</h3>
+            <div class="meta">By A. Kumar · Nov 20, 2025</div>
+            <p style="color:var(--muted)">Local businesses and urban planners collaborate to keep charm while handling seasonal crowds.</p>
+          </article>
+
+          <article class="article">
+            <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d" alt="">
+            <h3>AI tools shaping the newsroom</h3>
+            <div class="meta">By L. Mehta · Nov 18, 2025</div>
+            <p style="color:var(--muted)">From transcription to story ideas — how journalists use automation ethically.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:20px">
+          <h3>Latest Picks</h3>
+          <div class="list-article">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" />
+            <div>
+              <div style="font-weight:700">The rise of micro-galleries</div>
+              <div class="meta">Nov 22, 2025 · Art</div>
+            </div>
+          </div>
+
+          <div class="list-article">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" />
+            <div>
+              <div style="font-weight:700">Remote work: beyond the cafe</div>
+              <div class="meta">Nov 19, 2025 · Work</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="topics" style="margin-top:34px">
+        <h2>Topics</h2>
+        <div class="topics">
+          <div class="chip">World</div>
+          <div class="chip">Business</div>
+          <div class="chip">Tech</div>
+          <div class="chip">Culture</div>
+          <div class="chip">Travel</div>
+          <div class="chip">Opinion</div>
+        </div>
+
+        <div style="margin-top:18px"
